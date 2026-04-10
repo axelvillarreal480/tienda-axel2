@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tienda Axel</title>
+
+<style>
+    body {
+        background-color: #0f172a;
+        color: white;
+        font-family: Arial;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        background-color: #1e293b;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        width: 350px;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: none;
+        border-radius: 5px;
+    }
+
+    .producto {
+        background-color: #334155;
+        padding: 15px;
+        border-radius: 10px;
+        margin: 10px 0;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .producto:hover {
+        background-color: #475569;
+        transform: scale(1.05);
+    }
+
+    .precio {
+        color: #22c55e;
+        font-weight: bold;
+    }
+
+    button {
+        background-color: #ef4444;
+        border: none;
+        padding: 10px;
+        width: 100%;
+        margin-top: 10px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    #resultado {
+        margin-top: 15px;
+        white-space: pre-line;
+        font-size: 14px;
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Tienda Axel 🛒</h1>
+
+    <input type="text" id="nombre" placeholder="Tu nombre">
+
+    <!-- PRODUCTOS -->
+    <div class="producto" onclick="comprar('Zapatillas', 20000)">
+        👟 Zapatillas  
+        <div class="precio">$20000</div>
+    </div>
+
+    <div class="producto" onclick="comprar('Remera', 10000)">
+        👕 Remera  
+        <div class="precio">$10000</div>
+    </div>
+
+    <div class="producto" onclick="comprar('Gorra', 5000)">
+        🧢 Gorra  
+        <div class="precio">$5000</div>
+    </div>
+
+    <button onclick="vaciar()">Vaciar carrito</button>
+
+    <p id="resultado"></p>
+
+</div>
+
+<script>
+let carrito = localStorage.getItem("carrito") || "";
+let totalGeneral = parseInt(localStorage.getItem("total")) || 0;
+
+actualizarPantalla();
+
+function comprar(producto, precio) {
+    let nombre = document.getElementById("nombre").value;
+    let resultado = document.getElementById("resultado");
+
+    if (nombre === "") {
+        resultado.innerText = "Escribí tu nombre primero 😅";
+        return;
+    }
+
+    carrito += nombre + " compró 1 " + producto + " ($" + precio + ")\n";
+    totalGeneral += precio;
+
+    guardarDatos();
+    actualizarPantalla();
+}
+
+function vaciar() {
+    carrito = "";
+    totalGeneral = 0;
+
+    guardarDatos();
+    actualizarPantalla();
+}
+
+function guardarDatos() {
+    localStorage.setItem("carrito", carrito);
+    localStorage.setItem("total", totalGeneral);
+}
+
+function actualizarPantalla() {
+    let resultado = document.getElementById("resultado");
+
+    if (carrito === "") {
+        resultado.innerText = "El carrito está vacío 🛒";
+    } else {
+        resultado.innerText = carrito + "\nTotal: $" + totalGeneral + " 💸";
+    }
+}
+</script>
+</body>
+</html>
